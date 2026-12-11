@@ -1,11 +1,13 @@
-// The Alarm Clock Believed It — one-line excuse an alarm clock believed.
-// Writes the entry line to entry.txt in OUTPUT_DIR (or /output), no trailing newline. (v2, 95 chars)
-import { mkdirSync, writeFileSync } from "node:fs";
+// Alarm Clock Believed It — v2, 95 karakter.
+// One-line excuse: alarm yang terlalu sopan menunggu sehari penuh demi tepat waktu.
+
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const line =
+const entry =
   "I told my alarm that 6:00 was yesterday's 6:00, so it politely waited 24 hours to ring on time.";
 
-const outDir = process.env.OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
+const outputDir = process.env.OUTPUT_DIR || "/output";
+
+await mkdir(outputDir, { recursive: true });
+await writeFile(join(outputDir, "entry.txt"), entry, "utf8");
